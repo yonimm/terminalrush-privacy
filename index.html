@@ -22,15 +22,44 @@
   .he { direction: rtl; text-align: right; }
   .date { font-size: 14px; color: var(--sub); }
   a { color: var(--blue); }
+
+
+
+
+
+  /* site parts (build_site.py) */
+  header { background: linear-gradient(180deg, #2A6FD0, #1F5FB8) !important; padding-top: 64px !important; }
+  header h1 { overflow-wrap: anywhere; }
+  a { color: #1A5FC4; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #F2A900; outline-offset: 2px; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: #24364B; color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 50; }
+  .skip:focus { left: 8px; }
+  footer { max-width: 760px; margin: 0 auto 90px; padding: 0 20px; text-align: center; font-size: 15px; }
+  footer a { margin: 0 8px; }
+  .cookie { position: fixed; left: 0; right: 0; bottom: 0; background: #24364B; color: #fff; padding: 12px 16px; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; z-index: 40; font-size: 15px; }
+  .cookie p { color: #fff; margin: 0; }
+  .cookie button, .a11y-btn, .a11y-panel button { font: inherit; border: 0; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+  .cookie button { background: #fff; color: #24364B; font-weight: 600; }
+  .a11y-btn { position: fixed; right: 12px; top: 12px; z-index: 45; background: #1F5FB8; color: #fff; font-weight: 700; }
+  .a11y-panel { position: fixed; right: 12px; top: 58px; z-index: 45; background: #fff; border: 1px solid #DCE5EF; border-radius: 14px; padding: 12px; display: none; flex-direction: column; gap: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+  .a11y-panel.open { display: flex; }
+  .a11y-panel button { background: #EEF3F9; color: #24364B; text-align: left; }
+  body.a11y-contrast { background: #000 !important; }
+  body.a11y-contrast section, body.a11y-contrast .a11y-panel { background: #000 !important; border-color: #fff !important; }
+  body.a11y-contrast p, body.a11y-contrast li, body.a11y-contrast h2, body.a11y-contrast h3, body.a11y-contrast footer { color: #fff !important; }
+  body.a11y-contrast a { color: #FFE14D !important; }
+  body.a11y-links a { text-decoration: underline !important; font-weight: 700; }
+  body.a11y-font { font-family: Arial, Helvetica, sans-serif !important; letter-spacing: .02em; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content · דלג לתוכן</a>
 <header>
   <h1>Terminal Rush: Idle Airport</h1>
   <p>Privacy Policy · מדיניות פרטיות</p>
   <nav><a href="#en">English</a><a href="#he">עברית</a></nav>
 </header>
-<main>
+<main id="main">
 
 <section id="en" class="en" dir="ltr" lang="en">
   <h2>Privacy Policy</h2>
@@ -149,5 +178,23 @@
 </section>
 
 </main>
+<footer>
+  <a href="./">Privacy Policy · מדיניות פרטיות</a>
+  <a href="terms/">Terms of Use · תנאי שימוש</a>
+  <a href="accessibility/">Accessibility · נגישות</a>
+</footer>
+<div class="cookie" role="region" aria-label="Cookies" id="cookie">
+  <p><span lang="en">This site does not use cookies or tracking.</span> · <bdi lang="he" dir="rtl">האתר אינו משתמש בעוגיות או במעקב.</bdi></p>
+  <button type="button" onclick="document.getElementById('cookie').remove()">OK · הבנתי</button>
+</div>
+<button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y" onclick="var p=document.getElementById('a11y');var o=p.classList.toggle('open');this.setAttribute('aria-expanded',o)">Accessibility · נגישות</button>
+<div class="a11y-panel" id="a11y" role="group" aria-label="Accessibility tools">
+  <button type="button" onclick="var s=document.documentElement.style;s.fontSize=(parseFloat(s.fontSize||'100')+12)+'%'">A+ Larger text · הגדלת טקסט</button>
+  <button type="button" onclick="var s=document.documentElement.style;s.fontSize=Math.max(88,parseFloat(s.fontSize||'100')-12)+'%'">A- Smaller text · הקטנת טקסט</button>
+  <button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed',document.body.classList.toggle('a11y-contrast'))">High contrast · ניגודיות גבוהה</button>
+  <button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed',document.body.classList.toggle('a11y-links'))">Highlight links · הדגשת קישורים</button>
+  <button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed',document.body.classList.toggle('a11y-font'))">Readable font · גופן קריא</button>
+  <button type="button" onclick="document.documentElement.style.fontSize='';document.body.className=''">Reset · איפוס</button>
+</div>
 </body>
 </html>
